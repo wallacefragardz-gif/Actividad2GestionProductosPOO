@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Actividad2GestionProductos-impl" default="default" basedir="..">
+    <target name="default" depends="run"/>
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+    <target name="compile">
+        <mkdir dir="build/classes"/>
+        <javac srcdir="src" destdir="build/classes" includeantruntime="false" source="21" target="21" encoding="UTF-8"/>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="actividad2gestionproductos.Actividad2GestionProductos" fork="true">
+            <classpath path="build/classes"/>
+        </java>
+    </target>
+</project>
