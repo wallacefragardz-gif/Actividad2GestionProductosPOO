@@ -1,15 +1,20 @@
 package actividad2gestionproductos;
 
-// Clase Producto
-// Representa un producto dentro del inventario.
+/**
+ * Clase base que representa la información general de un producto.
+ * Sus atributos y métodos serán reutilizados por las clases derivadas.
+ */
 public class Producto {
 
-    private String codigo;
-    private String nombre;
-    private double precio;
-    private int cantidad;
+    // Atributos generales de todos los productos
+    protected String codigo;
+    protected String nombre;
+    protected double precio;
+    protected int cantidad;
 
-    // Constructor de la clase Producto
+    /**
+     * Constructor de la clase base Producto.
+     */
     public Producto(String codigo, String nombre, double precio, int cantidad) {
         this.codigo = codigo;
         this.nombre = nombre;
@@ -17,7 +22,9 @@ public class Producto {
         this.cantidad = cantidad;
     }
 
-    // Método para mostrar los datos principales del producto
+    /**
+     * Muestra los datos generales del producto.
+     */
     public void mostrarDatos() {
         System.out.println("Código: " + codigo);
         System.out.println("Producto: " + nombre);
@@ -25,12 +32,16 @@ public class Producto {
         System.out.println("Cantidad disponible: " + cantidad);
     }
 
-    // Método para calcular el valor total del producto en inventario
+    /**
+     * Calcula el valor total del producto en el inventario.
+     */
     public double calcularValorInventario() {
         return precio * cantidad;
     }
 
-    // Método para revisar si hay existencias disponibles
+    /**
+     * Revisa si existen unidades disponibles.
+     */
     public String verificarExistencia() {
         if (cantidad > 0) {
             return "Disponible";
